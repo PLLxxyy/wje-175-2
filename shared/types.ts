@@ -126,3 +126,36 @@ export interface PrescriptionItem {
   frequency: string;
   duration: string;
 }
+
+export interface TemplateSlot {
+  time_slot: string;
+  capacity: number;
+}
+
+export interface TemplateDayConfig {
+  day_of_week: number;
+  slots: TemplateSlot[];
+}
+
+export interface ScheduleTemplate {
+  id: number;
+  name: string;
+  description?: string;
+  is_default?: boolean;
+  created_at: string;
+  config: TemplateDayConfig[];
+}
+
+export interface CreateTemplateRequest {
+  name: string;
+  description?: string;
+  is_default?: boolean;
+  config: TemplateDayConfig[];
+}
+
+export interface GenerateScheduleRequest {
+  template_id: number;
+  start_date: string;
+  end_date: string;
+  overwrite_existing?: boolean;
+}
